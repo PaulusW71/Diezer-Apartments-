@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urlaub in Diez</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; background: #f5f7fa; color: #333; }
+
+    header {
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    header h1 { font-size: 2.5rem; }
+    header p { margin-top: 10px; font-weight: 300; }
+
+    nav {
+      background: white;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .booking {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    button {
+      background: #4facfe;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #00c6ff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #333;
+      color: white;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Urlaub in Diez</h1>
+  <p>Erleben Sie die wunderschöne Stadt Diez und buchen Sie Ihre Unterkunft</p>
+</header>
+
+<nav>
+  <a href="#about">Über Diez</a>
+  <a href="#apartments">Apartments</a>
+  <a href="#booking">Buchung</a>
+</nav>
+
+<section id="about">
+  <h2>Über Diez</h2>
+  <p>Diez ist eine charmante Stadt an der Lahn mit historischen Gebäuden, schöner Natur und vielen Freizeitmöglichkeiten.</p>
+</section>
+
+<section id="apartments">
+  <h2>Diezer Apartments</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Apartment Standard</h3>
+      <p>Gemütlich und modern – perfekt für 2 Personen.</p>
+    </div>
+    <div class="card">
+      <h3>Apartment Komfort</h3>
+      <p>Mehr Platz und Ausstattung für Familien.</p>
+    </div>
+    <div class="card">
+      <h3>Luxus Apartment</h3>
+      <p>Hochwertige Ausstattung mit bester Lage.</p>
+    </div>
+  </div>
+</section>
+
+<section id="booking">
+  <h2>Übernachtung buchen</h2>
+  <div class="booking">
+    <form onsubmit="bookStay(event)">
+      <label>Anreise</label>
+      <input type="date" id="checkin" required>
+
+      <label>Abreise</label>
+      <input type="date" id="checkout" required>
+
+      <label>Name</label>
+      <input type="text" id="name" placeholder="Ihr Name" required>
+
+      <button type="submit">Jetzt buchen</button>
+    </form>
+    <p id="result"></p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Urlaub in Diez</p>
+</footer>
+
+<script>
+  function bookStay(event) {
+    event.preventDefault();
+
+    const checkin = document.getElementById('checkin').value;
+    const checkout = document.getElementById('checkout').value;
+    const name = document.getElementById('name').value;
+
+    if (!checkin || !checkout || !name) {
+      alert('Bitte alle Felder ausfüllen!');
+      return;
+    }
+
+    document.getElementById('result').innerText =
+      `Danke ${name}! Ihre Buchung vom ${checkin} bis ${checkout} wurde angefragt.`;
+  }
+</script>
+
+</body>
+</html>
